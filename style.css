@@ -1,0 +1,1346 @@
+/* RESET & BASE STYLES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #030706; /* Hitam sangat pekat */
+    color: #ffffff;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+
+}
+
+/* Background grid tipis ala cyber (opsional untuk estetika) */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: linear-gradient(rgba(0, 255, 102, 0.02) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(0, 255, 102, 0.02) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: -2;
+}
+
+/* NAVBAR */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 8%;
+    position: fixed;
+    top: 0; width: 100%;
+    z-index: 100;
+    background: rgba(3, 7, 6, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.logo span {
+    color: #00ff66;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    margin-left: 35px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: 0.3s;
+    position: relative;
+}
+
+nav a:hover, nav a.active {
+    color: #00ff66;
+}
+
+/* Garis bawah hijau di menu aktif */
+nav a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -8px; left: 0;
+    width: 100%; height: 2px;
+    background-color: #00ff66;
+    box-shadow: 0 0 10px #00ff66;
+}
+
+/* HERO SECTION */
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 120px 8% 0 8%;
+    min-height: 100vh;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+/* Badge Web3 */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(0, 255, 102, 0.4);
+    padding: 6px 16px;
+    border-radius: 50px;
+    color: #00ff66;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+    background: rgba(0, 255, 102, 0.05);
+}
+
+.badge .dot {
+    width: 6px;
+    height: 6px;
+    background-color: #00ff66;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #00ff66;
+}
+
+/* Typography */
+.hero-content h1 {
+    font-size: 64px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    line-height: 1.1;
+}
+
+.hero-content h1 span {
+    color: #00ff66;
+    text-shadow: 0 0 20px rgba(0, 255, 102, 0.3);
+}
+
+.hero-content h2 {
+    font-size: 28px;
+    color: #00ff66;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.hero-content p {
+    color: #a0a5a3;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+
+/* Buttons */
+.cta-buttons {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.btn {
+    padding: 14px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s ease;
+}
+
+.btn-primary {
+    background-color: #00ff66;
+    color: #030706;
+    box-shadow: 0 0 15px rgba(0, 255, 102, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(0, 255, 102, 0.7);
+}
+
+.btn-secondary {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+.btn-secondary:hover {
+    border-color: #00ff66;
+    color: #00ff66;
+    transform: translateY(-3px);
+    box-shadow: 0 0 15px rgba(0, 255, 102, 0.2);
+}
+
+/* Social Media Icons */
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icons a {
+    width: 45px;
+    height: 45px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    border-color: #00ff66;
+    color: #00ff66;
+    box-shadow: 0 0 10px rgba(0, 255, 102, 0.3);
+    transform: scale(1.1);
+}
+
+/* HERO IMAGE AREA (KANAN) */
+.hero-image {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 500px;
+    height: 500px;
+}
+
+/* Gambar Utama Karakter */
+.character-img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    z-index: 2;
+    filter: drop-shadow(0 0 20px rgba(0, 255, 102, 0.2));
+    animation: floatAnimation 4s ease-in-out infinite; /* Efek melayang halus */
+}
+
+/* Background Glow Hijau Bulat di belakang karakter */
+.glow-bg {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(0, 255, 102, 0.25) 0%, transparent 70%);
+    z-index: 1;
+    border-radius: 50%;
+    animation: pulseGlow 3s ease-in-out infinite alternate;
+}
+
+/* Dekorasi Kode Melayang */
+.floating-tech {
+    position: absolute;
+    color: rgba(0, 255, 102, 0.4);
+    font-family: monospace;
+    font-weight: bold;
+    font-size: 24px;
+    text-shadow: 0 0 10px rgba(0, 255, 102, 0.5);
+    z-index: 3;
+}
+
+.tech-left {
+    top: 20%; left: -10px;
+    animation: floatAnimation 3.5s ease-in-out infinite alternate;
+}
+
+.tech-right {
+    bottom: 30%; right: -10px;
+    animation: floatAnimation 4.5s ease-in-out infinite alternate;
+}
+
+/* ANIMATIONS (INTERAKTIF & GERAKAN) */
+@keyframes floatAnimation {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+@keyframes pulseGlow {
+    0% { transform: scale(0.9); opacity: 0.6; }
+    100% { transform: scale(1.1); opacity: 1; }
+}
+
+/* RESPONSIVE UNTUK LAYAR HP/TABLET */
+@media (max-width: 968px) {
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 140px;
+        gap: 50px;
+    }
+    header { padding: 20px 5%; }
+    nav { display: none; } /* Menyembunyikan menu di HP demi kesederhanaan */
+    .cta-buttons { justify-content: center; }
+    .social-icons { justify-content: center; }
+    .hero-content h1 { font-size: 48px; }
+    .hero-image { width: 320px; height: 320px; }
+}
+
+/* ================= SERVICES SECTION ================= */
+.services {
+    padding: 100px 8%;
+    background-color: #030706;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Header Services */
+.services-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.sub-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #00ff66;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.sub-title .line {
+    width: 40px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #00ff66);
+}
+
+.sub-title .line:last-child {
+    background: linear-gradient(to left, transparent, #00ff66);
+}
+
+.sub-title .diamond {
+    font-size: 8px;
+}
+
+.services-header h2 {
+    font-size: 50px;
+    font-weight: 800;
+    margin: 10px 0;
+    color: #ffffff;
+    letter-spacing: 1px;
+}
+
+.services-header h2 span {
+    color: #00ff66;
+    text-shadow: 0 0 20px rgba(0, 255, 102, 0.4);
+}
+
+.section-desc {
+    color: #a0a5a3;
+    font-size: 15px;
+}
+
+/* Layout Container & Baris Kartu */
+.services-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    max-width: 1200px;
+}
+
+.services-row {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    width: 100%;
+}
+
+/* Pembagian lebar kartu agar pas seperti gambar */
+.top-row .service-card {
+    flex: 1;
+    min-width: 300px;
+}
+
+.bottom-row .service-card {
+    width: calc(50% - 15px); /* Setengah layar dikurang gap */
+    max-width: 530px;
+}
+
+/* Desain Kartu (Service Card) */
+.service-card {
+    background: rgba(4, 15, 11, 0.6);
+    border: 1px solid rgba(0, 255, 102, 0.15);
+    border-radius: 16px;
+    padding: 40px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: inset 0 0 15px rgba(0, 255, 102, 0.02);
+}
+
+/* Efek Cyberpunk Corner Dekorasi di pojok kiri atas */
+.corner-decor {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 12px;
+    height: 12px;
+    border-top: 2px solid rgba(0, 255, 102, 0.4);
+    border-left: 2px solid rgba(0, 255, 102, 0.4);
+}
+
+/* Wrapper Ikon Hijau Bersinar */
+.icon-wrapper {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 25px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background: radial-gradient(circle, rgba(0, 255, 102, 0.1) 0%, transparent 75%);
+}
+
+/* Bentuk Heksagon/Lingkaran luar dengan border tipis */
+.icon-wrapper::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 1px dashed rgba(0, 255, 102, 0.4);
+    border-radius: 50%;
+    animation: rotateDecor 10s linear infinite;
+}
+
+.icon-wrapper::after {
+    content: '';
+    position: absolute;
+    width: 80%;
+    height: 80%;
+    border: 1.5px solid #00ff66;
+    border-radius: 35% 65% 60% 40% / 40% 45% 55% 60%; /* Bentuk siber organik */
+    box-shadow: 0 0 10px rgba(0, 255, 102, 0.3);
+}
+
+.icon-wrapper i {
+    font-size: 24px;
+    color: #00ff66;
+    z-index: 2;
+    filter: drop-shadow(0 0 5px #00ff66);
+}
+
+/* Tipografi Kartu */
+.service-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+    min-height: 44px; /* Menjaga teks 2 baris tetap sejajar */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-line {
+    width: 40px;
+    height: 2px;
+    background-color: #00ff66;
+    margin: 0 auto 20px auto;
+    box-shadow: 0 0 8px #00ff66;
+    transition: width 0.3s ease;
+}
+
+.service-card p {
+    color: #a0a5a3;
+    font-size: 13.5px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* EFEK INTERAKTIF HOVER KARTU */
+.service-card:hover {
+    transform: translateY(-8px);
+    border-color: #00ff66;
+    box-shadow: 0 10px 30px rgba(0, 255, 102, 0.12),
+                inset 0 0 20px rgba(0, 255, 102, 0.05);
+}
+
+.service-card:hover .card-line {
+    width: 80px; /* Garis memanjang saat di-hover */
+}
+
+.service-card:hover .corner-decor {
+    border-color: #00ff66;
+    filter: drop-shadow(0 0 5px #00ff66);
+}
+
+/* Animasi Putar Dekorasi Ikon */
+@keyframes rotateDecor {
+    100% { transform: rotate(360deg); }
+}
+
+/* RESPONSIVE UNTUK HP DAN TABLET */
+@media (max-width: 968px) {
+    .services-row {
+        flex-direction: column;
+        align-items: center;
+    }
+    .top-row .service-card, 
+    .bottom-row .service-card {
+        width: 100%;
+        max-width: 450px;
+    }
+    .services-header h2 {
+        font-size: 38px;
+    }
+}
+
+/* ================= SKILL SECTION ================= */
+.skills {
+    padding: 80px 8%;
+    background-color: #030706;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+/* Header Skill */
+.skills-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.badge-skill {
+    color: #00ff66;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid rgba(0, 255, 102, 0.3);
+    padding: 4px 12px;
+    border-radius: 4px;
+    display: inline-block;
+    background: rgba(0, 255, 102, 0.03);
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.skills-header h2 {
+    font-size: 45px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.skills-header h2 .bracket {
+    color: rgba(0, 255, 102, 0.4);
+    font-weight: 300;
+    text-shadow: 0 0 10px rgba(0, 255, 102, 0.3);
+}
+
+/* Grid Layout 3 Kolom */
+.skills-grid-container {
+    display: grid;
+    grid-template-columns: 1.1fr 1.2fr 1.1fr;
+    gap: 20px;
+    width: 100%;
+    max-width: 1200px;
+    align-items: center;
+}
+
+/* Kiri: Core Skills */
+.skills-left {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.core-skill-card {
+    background: rgba(4, 15, 11, 0.5);
+    border: 1px solid rgba(0, 255, 102, 0.15);
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    position: relative;
+    transition: 0.3s;
+}
+
+.skill-icon-box {
+    min-width: 50px;
+    height: 50px;
+    background: rgba(0, 255, 102, 0.05);
+    border: 1px solid #00ff66;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #00ff66;
+    font-size: 20px;
+    box-shadow: 0 0 8px rgba(0, 255, 102, 0.2);
+}
+
+.skill-info h3 {
+    font-size: 14px;
+    color: #00ff66;
+    margin-bottom: 5px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.skill-info p {
+    font-size: 12px;
+    color: #a0a5a3;
+    line-height: 1.5;
+}
+
+/* Garis Penunjuk Laser ke Tengah */
+.pointer-line {
+    position: absolute;
+    right: -21px;
+    top: 50%;
+    width: 20px;
+    height: 1px;
+    background: #00ff66;
+    display: flex;
+    align-items: center;
+}
+
+.pointer-line::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    width: 4px;
+    height: 4px;
+    background: #00ff66;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #00ff66;
+}
+
+/* Tengah: Karakter */
+.skills-center {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.skill-char-img {
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    z-index: 2;
+    filter: drop-shadow(0 0 25px rgba(0, 255, 102, 0.25));
+}
+
+.skills-glow-circle {
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border: 2px solid rgba(0, 255, 102, 0.5);
+    border-radius: 50%;
+    box-shadow: 0 0 30px rgba(0, 255, 102, 0.2), inset 0 0 30px rgba(0, 255, 102, 0.2);
+    z-index: 1;
+    top: 35%;
+}
+
+/* Kanan: Kotak Tools & Focus Area */
+.skills-right {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.tools-box, .focus-box {
+    background: rgba(4, 15, 11, 0.5);
+    border: 1px solid rgba(0, 255, 102, 0.15);
+    border-radius: 14px;
+    padding: 22px;
+    text-align: center;
+}
+
+.box-title {
+    font-size: 12px;
+    color: #00ff66;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+/* Grid Tools */
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px 10px;
+}
+
+.tool-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.tool-item i {
+    font-size: 24px;
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s;
+}
+
+.tool-item span {
+    font-size: 9px;
+    color: #a0a5a3;
+    font-weight: 600;
+}
+
+/* Grid Focus Area */
+.focus-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.focus-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.focus-item i {
+    font-size: 20px;
+    color: #00ff66;
+    filter: drop-shadow(0 0 4px rgba(0, 255, 102, 0.4));
+}
+
+.focus-item span {
+    font-size: 9px;
+    color: #ffffff;
+    font-weight: 500;
+}
+
+/* BOTTOM BAR: Web3 Tools */
+.bottom-tools-bar {
+    width: 100%;
+    max-width: 800px;
+    background: rgba(4, 15, 11, 0.5);
+    border: 1px solid rgba(0, 255, 102, 0.15);
+    border-radius: 12px;
+    padding: 15px 30px;
+    margin-top: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.bar-title {
+    font-size: 11px;
+    color: #00ff66;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.bar-brands {
+    display: flex;
+    gap: 20px;
+}
+
+.brand-item {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #ffffff;
+}
+
+/* HOVER EFFECT INTERACTIVE */
+.core-skill-card:hover {
+    border-color: #00ff66;
+    background: rgba(0, 255, 102, 0.03);
+    transform: translateX(-5px);
+}
+
+.tool-item:hover i {
+    border-color: #00ff66;
+    transform: scale(1.1);
+    box-shadow: 0 0 10px rgba(0, 255, 102, 0.2);
+}
+
+/* RESPONSIVE UNTUK LAYAR HP */
+@media (max-width: 968px) {
+    .skills-grid-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .skills-center {
+        order: -1; /* Karakter pindah ke atas di HP */
+    }
+    .pointer-line {
+        display: none; /* Hilangkan garis laser di HP */
+    }
+    .bottom-tools-bar {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    .bar-brands {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+/* ================= EXPERIENCE SECTION ================= */
+.experience {
+    padding: 100px 6% 60px 6%;
+    background-color: #030706;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* Main Layout Wrapper */
+.exp-interface {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    gap: 10px;
+    width: 100%;
+    max-width: 1300px;
+    align-items: center;
+    position: relative;
+}
+
+.exp-column {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    z-index: 5;
+}
+
+/* CYBER CARD LAYOUT (Bentuk mirip oktagon/heksagon potong sudut) */
+.cyber-exp-card {
+    background: rgba(4, 15, 11, 0.6);
+    border: 1px solid rgba(0, 255, 102, 0.2);
+    padding: 25px 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    /* Membuat potongan sudut ala desain teknologi */
+    clip-path: polygon(0px 15px, 15px 0px, 100% 0px, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0px 100%);
+    transition: all 0.3s ease;
+}
+
+.cyber-exp-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(135deg, rgba(0, 255, 102, 0.05), transparent);
+    z-index: -1;
+}
+
+/* Placeholder & Image Area untuk Logo Project */
+.project-logo-wrapper {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    border: 2px solid #00ff66;
+    background: rgba(3, 7, 6, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 15px rgba(0, 255, 102, 0.2);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.project-img-placeholder {
+    width: 85%;
+    height: 85%;
+    object-fit: contain;
+}
+
+/* Detail Teks Kartu */
+.exp-details h3 {
+    font-size: 16px;
+    color: #00ff66;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.exp-details h4 {
+    font-size: 13px;
+    color: #ffffff;
+    margin: 2px 0 6px 0;
+    font-weight: 500;
+}
+
+.exp-details p {
+    font-size: 11.5px;
+    color: #8a908e;
+    line-height: 1.4;
+}
+
+/* JALUR SIRKUIT DEKORATIF (Garis penghubung ke tengah) */
+.circuit-line-left, .circuit-line-right {
+    position: absolute;
+    top: 50%;
+    width: 40px;
+    height: 20px;
+    border-top: 1px solid rgba(0, 255, 102, 0.3);
+    z-index: -1;
+}
+
+.circuit-line-left {
+    right: -40px;
+    border-right: 1px solid rgba(0, 255, 102, 0.3);
+}
+
+.circuit-line-right {
+    left: -40px;
+    border-left: 1px solid rgba(0, 255, 102, 0.3);
+}
+
+/* CENTER AREA (Jantung Sistem) */
+.exp-core-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 40px 0;
+}
+
+.core-logo-container {
+    width: 260px;
+    height: 260px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 3;
+}
+
+.main-core-logo {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 0 30px rgba(0, 255, 102, 0.6));
+    animation: corePulse 4s ease-in-out infinite alternate;
+}
+
+.core-hologram-circle {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border: 1px dashed rgba(0, 255, 102, 0.25);
+    border-radius: 50%;
+    top: 15%;
+    animation: spinRotation 25s linear infinite;
+}
+
+.core-title {
+    font-size: 56px;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+    margin-top: 10px;
+    letter-spacing: -1px;
+}
+
+.core-slogan {
+    font-size: 12px;
+    color: #a0a5a3;
+    letter-spacing: 3px;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+.core-slogan span {
+    color: #00ff66;
+}
+
+/* STATUS BAR HORIZONTAL DI BAWAH */
+.exp-status-bar {
+    width: 100%;
+    max-width: 1300px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    margin-top: 80px;
+    padding-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.status-node {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.status-node i {
+    font-size: 20px;
+    color: #00ff66;
+    filter: drop-shadow(0 0 5px #00ff66);
+}
+
+.node-txt h4 {
+    font-size: 13px;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.node-txt p {
+    font-size: 11px;
+    color: #717775;
+}
+
+/* Badge System Online Heksagon */
+.system-online-badge {
+    border: 1px solid #00ff66;
+    color: #00ff66;
+    padding: 10px 24px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    box-shadow: 0 0 15px rgba(0, 255, 102, 0.2);
+    clip-path: polygon(0 0, 90% 0, 100% 50%, 90% 100%, 0 100%);
+    background: rgba(0, 255, 102, 0.02);
+}
+
+/* INTERACTION HOVER */
+.cyber-exp-card:hover {
+    border-color: #00ff66;
+    box-shadow: 0 0 20px rgba(0, 255, 102, 0.15);
+    transform: translateY(-3px);
+}
+
+/* ANIMASI CORE UTAMA */
+@keyframes corePulse {
+    0% { transform: scale(1); filter: drop-shadow(0 0 25px rgba(0, 255, 102, 0.5)); }
+    100% { transform: scale(1.04); filter: drop-shadow(0 0 45px rgba(0, 255, 102, 0.8)); }
+}
+
+@keyframes spinRotation {
+    100% { transform: rotate(360deg); }
+}
+
+/* MEDIA QUERIES RESPONSIVE */
+@media (max-width: 1024px) {
+    .exp-interface {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+    .exp-core-center {
+        order: -1; /* Pindahkan judul utama ke atas di layar kecil */
+    }
+    .circuit-line-left, .circuit-line-right {
+        display: none;
+    }
+    .exp-status-bar {
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+/* ================= CONTACT & EVENT SECTION ================= */
+.contact-section {
+    padding: 80px 8% 100px 8%;
+    background-color: #030706;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+/* Header Typography */
+.contact-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.glow-sub-title {
+    color: #00ff66;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(0, 255, 102, 0.4);
+    margin-bottom: 15px;
+}
+
+.contact-header h2 {
+    font-size: 46px;
+    font-weight: 800;
+    font-style: italic;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+}
+
+.contact-header p {
+    color: #a0a5a3;
+    font-size: 15px;
+}
+
+/* Contact Grid */
+.contact-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 1000px;
+    margin-bottom: 80px;
+}
+
+/* Link Wrapper Item */
+.contact-box-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+}
+
+/* Siber Oktagon untuk Tombol Sosmed */
+.cyber-octagon {
+    width: 75px;
+    height: 75px;
+    background: rgba(4, 15, 11, 0.7);
+    border: 1px solid rgba(0, 255, 102, 0.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+    font-size: 26px;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    /* Membuat struktur potongan sudut menyerupai heksagon/oktagon tegak */
+    clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+}
+
+.contact-box-link span {
+    font-size: 12px;
+    color: #8a908e;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+/* HOVER EFFECT PADA CONTACT */
+.contact-box-link:hover {
+    transform: translateY(-5px);
+}
+
+.contact-box-link:hover .cyber-octagon {
+    border-color: #00ff66;
+    color: #00ff66;
+    background: rgba(0, 255, 102, 0.05);
+    box-shadow: 0 0 20px rgba(0, 255, 102, 0.4);
+    filter: drop-shadow(0 0 8px rgba(0, 255, 102, 0.6));
+}
+
+.contact-box-link:hover span {
+    color: #00ff66;
+}
+
+/* ================= COMPONENT EVENT & COMMUNITY ================= */
+.event-section-wrapper {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.event-header {
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+/* Event Grid System */
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    width: 100%;
+    margin-bottom: 35px;
+}
+
+/* Kartu Struktur Event */
+.event-card {
+    background: rgba(4, 15, 11, 0.4);
+    border: 1px solid rgba(0, 255, 102, 0.18);
+    border-radius: 12px;
+    padding: 16px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    transition: all 0.3s ease;
+    /* Efek potongan sudut teknologi halus di sisi luar kartu */
+    clip-path: polygon(0 0, 93% 0, 100% 7%, 100% 100%, 0 100%);
+}
+
+/* Badge mini di sudut kiri atas kartu */
+.event-badge {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    z-index: 5;
+    background: rgba(3, 7, 6, 0.85);
+    border: 1px solid #00ff66;
+    color: #00ff66;
+    padding: 3px 10px;
+    font-size: 9px;
+    font-weight: 800;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+}
+
+.live-badge {
+    border-color: #ff3333;
+    color: #ff3333;
+}
+
+/* Wadah Gambar Banner Komunitas */
+.event-image-container {
+    width: 100%;
+    height: 190px;
+    background-color: #070e0b; /* Warna latar dasar jika gambar kosong */
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.event-banner-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Menjamin gambar terisi penuh dengan rapi */
+    transition: transform 0.5s ease;
+}
+
+/* Detail Konten Info Bawah */
+.event-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.event-date {
+    font-size: 11px;
+    color: #00ff66;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.event-desc {
+    font-size: 12.5px;
+    color: #ffffff;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+/* Efek Hover Pada Kartu Komunitas */
+.event-card:hover {
+    border-color: #00ff66;
+    box-shadow: 0 5px 20px rgba(0, 255, 102, 0.1);
+    transform: translateY(-3px);
+}
+
+.event-card:hover .event-banner-img {
+    transform: scale(1.04); /* Gambar sedikit nge-zoom interaktif */
+}
+
+/* WADAH KOSONG DEKORASI CADANGAN DI BAWAH */
+.empty-cyber-box {
+    width: 100%;
+    height: 100px;
+    background: rgba(4, 15, 11, 0.2);
+    border: 1px solid rgba(0, 255, 102, 0.1);
+    border-radius: 8px;
+    position: relative;
+    clip-path: polygon(0 0, 97% 0, 100% 20%, 100% 100%, 0 100%);
+}
+
+.empty-cyber-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 20px; height: 2px;
+    background: #00ff66;
+}
+
+/* RESPONSIVE LAYAR HP */
+@media (max-width: 968px) {
+    .event-grid {
+        grid-template-columns: 1fr; /* Berubah menjadi 1 kolom bertumpuk di HP */
+        gap: 20px;
+    }
+    .contact-header h2 {
+        font-size: 32px;
+    }
+}
+
+/* Header Experience */
+.experience-header {
+    text-align: center;
+    margin-bottom: 50px; /* Memberi jarak ke sirkuit bawah */
+    z-index: 10;
+}
+
+.badge-exp {
+    color: #00ff66;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid rgba(0, 255, 102, 0.3);
+    padding: 4px 12px;
+    border-radius: 4px;
+    display: inline-block;
+    background: rgba(0, 255, 102, 0.03);
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.experience-header h2 {
+    font-size: 45px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.experience-header h2 .bracket {
+    color: rgba(0, 255, 102, 0.4);
+    font-weight: 300;
+    text-shadow: 0 0 10px rgba(0, 255, 102, 0.3);
+}
